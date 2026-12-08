@@ -1,0 +1,37 @@
+{
+  "bench_id": "orthotic_guard_bench_20261207",
+  "slices": [
+    {
+      "slice_id": "flat_pes_planus_carbon_arm",
+      "records": [
+        {"session_id": "B-01", "y_true": 1, "y_score": 0.91, "baseline_remake": 0.14, "treated_remake": 0.05},
+        {"session_id": "B-02", "y_true": 1, "y_score": 0.84, "baseline_remake": 0.15, "treated_remake": 0.06},
+        {"session_id": "B-03", "y_true": 0, "y_score": 0.22, "baseline_remake": 0.05, "treated_remake": 0.04},
+        {"session_id": "B-04", "y_true": 0, "y_score": 0.18, "baseline_remake": 0.04, "treated_remake": 0.03},
+        {"session_id": "B-05", "y_true": 1, "y_score": 0.77, "baseline_remake": 0.16, "treated_remake": 0.05},
+        {"session_id": "B-06", "y_true": 0, "y_score": 0.61, "baseline_remake": 0.06, "treated_remake": 0.08}
+      ]
+    },
+    {
+      "slice_id": "neutral_arch_all_negative",
+      "records": [
+        {"session_id": "B-11", "y_true": 0, "y_score": 0.12, "baseline_remake": 0.02, "treated_remake": 0.02},
+        {"session_id": "B-12", "y_true": 0, "y_score": 0.09, "baseline_remake": 0.03, "treated_remake": 0.02},
+        {"session_id": "B-13", "y_true": 0, "y_score": 0.15, "baseline_remake": 0.02, "treated_remake": 0.03},
+        {"session_id": "B-14", "y_true": 0, "y_score": 0.11, "baseline_remake": 0.02, "treated_remake": 0.02}
+      ]
+    },
+    {
+      "slice_id": "high_cavus_no_alarm_predicted",
+      "records": [
+        {"session_id": "B-21", "y_true": 1, "y_score": 0.31, "baseline_remake": 0.11, "treated_remake": 0.09},
+        {"session_id": "B-22", "y_true": 0, "y_score": 0.19, "baseline_remake": 0.04, "treated_remake": 0.04},
+        {"session_id": "B-23", "y_true": 0, "y_score": 0.24, "baseline_remake": 0.05, "treated_remake": 0.04}
+      ]
+    },
+    {
+      "slice_id": "pediatric_arch_empty_slice",
+      "records": []
+    }
+  ]
+}

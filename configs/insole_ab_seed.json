@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "baseline_arm_id": "baseline_eva_support",
+  "layers": [
+    {
+      "layer_id": "arch_contour_mutex_layer",
+      "domain_id": "medial_arch_domain",
+      "salt": "arch_salt_v1_2026",
+      "total_buckets": 10000
+    },
+    {
+      "layer_id": "heel_cup_mutex_layer",
+      "domain_id": "calcaneal_cup_domain",
+      "salt": "heel_salt_v1_2026",
+      "total_buckets": 10000
+    }
+  ],
+  "experiments": [
+    {
+      "experiment_id": "exp_carbon_arch_shell_v2",
+      "layer_id": "arch_contour_mutex_layer",
+      "domain_id": "medial_arch_domain",
+      "priority_rank": 10,
+      "salt": "arch_salt_v1_2026",
+      "bucket_start": 0,
+      "bucket_end": 7000,
+      "effective_start_utc": "2026-10-01T00:00:00Z",
+      "effective_end_utc": "2027-02-01T00:00:00Z",
+      "arch_targets": ["flat_pes_planus", "overpronated_medial", "neutral_arch", "high_cavus"],
+      "arms": [
+        {"arm_id": "baseline_eva_support", "weight": 0.50, "is_baseline": true},
+        {"arm_id": "carbon_arch_3d_lattice", "weight": 0.30, "is_baseline": false},
+        {"arm_id": "dual_density_tpu_wedge", "weight": 0.20, "is_baseline": false}
+      ],
+      "status": "ACTIVE"
+    },
+    {
+      "experiment_id": "exp_deep_heel_stabilizer_v1",
+      "layer_id": "heel_cup_mutex_layer",
+      "domain_id": "calcaneal_cup_domain",
+      "priority_rank": 20,
+      "salt": "heel_salt_v1_2026",
+      "bucket_start": 0,
+      "bucket_end": 10000,
+      "effective_start_utc": "2026-10-01T00:00:00Z",
+      "effective_end_utc": "2027-02-01T00:00:00Z",
+      "arch_targets": ["high_cavus", "neutral_arch"],
+      "arms": [
+        {"arm_id": "baseline_eva_support", "weight": 0.50, "is_baseline": true},
+        {"arm_id": "poron_heel_cradle", "weight": 0.50, "is_baseline": false}
+      ],
+      "status": "ACTIVE"
+    }
+  ]
+}

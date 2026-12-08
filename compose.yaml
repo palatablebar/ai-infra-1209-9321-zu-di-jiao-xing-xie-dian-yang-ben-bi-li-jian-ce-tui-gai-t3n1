@@ -1,0 +1,23 @@
+services:
+  orthotic-insole-ab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "23321:8000"
+    environment:
+      INSOLE_VAULT_DB: /tmp/orthotic_insole_ab_vault.sqlite
+      INSOLE_POLICY_PATH: /app/configs/insole_ab_policy.json
+      INSOLE_SEED_PATH: /app/configs/insole_ab_seed.json
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python3",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=3).read()",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s

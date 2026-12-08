@@ -1,0 +1,21 @@
+{
+  "total_buckets": 10000,
+  "srm_alpha": 0.001,
+  "welford_eps": 1e-12,
+  "blister_rate_limit": 0.06,
+  "remake_rate_limit": 0.08,
+  "blister_z_limit": 2.5,
+  "calibration_temperature": 1.35,
+  "ood_energy_threshold": -2.15,
+  "ood_z_threshold": 4.2,
+  "severe_risk_prob_limit": 0.35,
+  "uplift_alpha": 0.05,
+  "min_arm_samples": 5,
+  "baseline_arm_id": "baseline_eva_support",
+  "feature_reference_stats": {
+    "pronation_deg": {"mean": 6.4, "std": 3.1},
+    "heel_peak_kpa": {"mean": 215.0, "std": 42.0},
+    "metatarsal_peak_kpa": {"mean": 188.0, "std": 36.0},
+    "navicular_drop_mm": {"mean": 7.2, "std": 2.4}
+  }
+}
