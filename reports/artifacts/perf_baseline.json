@@ -1,0 +1,13 @@
+{
+  "peak_sessions": 4000,
+  "seed": 20261208,
+  "throughput_median_sessions_per_s": 5863.6,
+  "throughput_aggregate_sessions_per_s": 5582.2,
+  "p50_ms": 682.18,
+  "p99_ms": 888.07,
+  "max_ms": 888.07,
+  "peak_rss_mb": 81.0,
+  "measured_at_utc": "2026-12-09T00:21:01Z",
+  "python": "3.11.2",
+  "platform": "Linux-7.0.14-orbstack-00380-ga7e0a2dc9535-aarch64-with-glibc2.36"
+}

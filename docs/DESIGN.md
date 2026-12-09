@@ -17,6 +17,7 @@
 | `insole_exp_registry` | SQLite WAL 乐观锁发版与 `config_hash` 缓存失效广播 | `POST /api/experiments/publish` | `src/orthotic_insole_ab/insole_exp_registry/` | `tests/test_insole_exp_registry.py` |
 | `gait_ab_ledger` | SHA-256 哈希链审计账本、篡改校验与原子导出 | `GET /api/ledger/verify` | `src/orthotic_insole_ab/gait_ab_ledger/` | `tests/test_gait_ab_ledger.py` |
 | `orthotic_guard_eval` | 护栏离线回放评测（空正例/全负例切片状态隔离） | `CLI eval` | `src/orthotic_insole_ab/orthotic_guard_eval/` | `tests/test_orthotic_guard_eval.py` |
+| `store_antidisturb` | 门店连续尖峰局部降权、零方差空臂收敛重放、慢退改漂移边界裁定与抗扰报告编排 | `CLI bench` / `CLI fault-replay` / `CLI run` | `src/orthotic_insole_ab/store_antidisturb/` | `tests/test_store_antidisturb.py` |
 
 ## 3. 关键边界条件与防错设计
 
@@ -30,6 +31,9 @@
 | 全负例或空正例足弓切片护栏评测 | `0/0` 异常或以高准确率掩盖零召回 | 显式划分 `ALL_NEGATIVE_SLICE` / `NO_PREDICTED_POSITIVE` / `EMPTY_SLICE` 状态码并安全输出 PR-AUC | `src/orthotic_insole_ab/orthotic_guard_eval/service.py` | `tests/test_orthotic_guard_eval.py::TestOrthoticGuardEval::test_empty_positive_and_all_negative_slices` |
 | 分布外畸变步态传感读数盲目放行 | 未校准模型给出高置信错判触发错误鞋垫推荐 | 温度缩放校准降低 ECE，结合 Helmholtz 自由能与足底压 Z-范数触发 OOD 拒识回切基线 | `src/orthotic_insole_ab/remake_breaker_gate/service.py` | `tests/test_remake_breaker_gate.py::TestRemakeBreakerGate::test_temperature_calibration_and_helmholtz_ood_rejection` |
 | 实验升版或熔断后下游沿用旧缓存 | 分流仲裁与账本摘要读到过期规则 | `insole_exp_registry` 计算规范 `config_hash` 并向 `arch_mutex_matrix`、`remake_breaker_gate`、`gait_ab_ledger` 广播失效 | `src/orthotic_insole_ab/insole_exp_registry/service.py` | `tests/test_insole_exp_registry.py::TestInsoleExpRegistry::test_config_hash_invalidation_broadcast` |
+| 单门店探头连续踩压尖峰污染跨店指标，或严格滤波漏掉发泡塌陷前缓慢退改抬头 | 全局滤波要么被单店尖峰带偏，要么把早期弱退改信号当噪声删除；整批熔断又无法定位到门店 | 监控层用中位数/MAD+连续运行确认只下调目标门店权重（0.25/尖峰点 0.1），其余门店贡献摘要与引擎指纹严格不变；漂移走滚动窗口累计证据且事件通道不做点式剔除；5 策略网格按压制率/提前量/误报裁定 z=4 平衡边界并出 `DISP-` 凭证 | `src/orthotic_insole_ab/store_antidisturb/service.py` | `tests/test_store_antidisturb.py::TestSpikeLocalization` / `TestBoundaryAdjudication` |
+| 连续零退改空臂形成零方差，重放结果随运行漂移 | 除零、告警抖动或报告不可复查 | 检查点 Welford 全 `ZERO_VARIANCE`、3 次重复摘要一致；固定种子生成器 + 规范 JSON `replay_digest` + SHA256SUMS，`fault-replay --replay` 重算比对 | `src/orthotic_insole_ab/store_antidisturb/{service,scenarios,runner}.py` | `tests/test_store_antidisturb.py::TestZeroVarianceConvergence` / `TestReportRunnerAndCli` |
+| 备赛高峰新增监控导致整批评测吞吐回退或尾延迟/内存越界 | 报告能力拖慢生产评估入口 | 监控保持旁挂、不进入 `evaluate_batch` 热路径；`cli bench` 实测 4000 会话/批 15 轮的 p99/RSS/tracemalloc/吞吐与旁挂占比，对照 `antidisturb_budget.json` 硬门限与 `perf_baseline.json` 现值（5% 聚合吞吐容差），失败退出码 1 | `src/orthotic_insole_ab/store_antidisturb/runner.py` | `tests/test_store_antidisturb.py::TestReportRunnerAndCli::test_cli_bench_command_gates_pass_at_small_scale` |
 
 ## 4. 核心一致性与工程不变式
 - **版本单调与传播一致性**：注册表版本严格递增且受 `BEGIN IMMEDIATE` 锁保护；每次发版或熔断切换均生成新的 `config_hash`，并触发下游仲裁矩阵、熔断闸门与审计账本的缓存失效。
@@ -39,3 +43,4 @@
 ## 5. 当前范围与运行边界
 - 全栈基于 Python 3.11 标准库实现，零第三方依赖，离线自足运行。
 - 当前版本面向离散步态统计特征与风险 Logits 评分向量执行分流与熔断裁决，不包含原始足底压电传感器硬件驱动采集。
+- `store_antidisturb` 为离线批次回放/监控报告层：它通过现有 `evaluate_batch` 入口取裁决，自身不接管在线分流、不向热路径注入权重；场景数据为固定种子合成演练集，阈值与性能预算在 `configs/antidisturb_*.json` 中配置化，交付物为 `reports/antidisturb_monitoring_report.md` 及 `reports/artifacts/` 可复查证据。

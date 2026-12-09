@@ -1,0 +1,67 @@
+{
+  "_comment": "门店抗扰监控与边界裁定参数。所有阈值仅作用于新增的 store_antidisturb 监控层；现有 evaluate_batch 入口与 insole_ab_policy.json 的熔断阈值保持不变。",
+  "generator_seed": 20261208,
+  "robust_z_spike": 4.0,
+  "robust_scale_floor_kpa": 6.0,
+  "spike_run_min": 3,
+  "isolated_outlier_weight": 1.0,
+  "confirmed_spike_point_weight": 0.1,
+  "disturbed_clinic_weight": 0.25,
+  "clean_clinic_weight": 1.0,
+  "drift_window_sessions": 12,
+  "drift_min_window_events": 3,
+  "drift_remake_rate_limit": 0.08,
+  "max_drift_detection_delay_sessions": 20,
+  "require_spike_suppression_min": 0.95,
+  "scenario_clinics": {
+    "spike_target": "CLINIC-SP-01",
+    "spike_controls": ["CLINIC-OK-02", "CLINIC-OK-03", "CLINIC-OK-04"],
+    "zero_variance": "CLINIC-ZV-05",
+    "drift_target": "CLINIC-FM-06",
+    "drift_controls": ["CLINIC-CT-07", "CLINIC-CT-08"]
+  },
+  "boundary_grid": [
+    {
+      "policy_id": "P0_raw_no_filter",
+      "label": "原始读数不滤波",
+      "pressure_gate_z": null,
+      "run_confirmation_only": false,
+      "event_channel_action": "preserve",
+      "spike_point_weight": 1.0
+    },
+    {
+      "policy_id": "P1_strict_hard_drop",
+      "label": "严格门限硬丢弃（z=2.5，含退改事件）",
+      "pressure_gate_z": 2.5,
+      "run_confirmation_only": false,
+      "event_channel_action": "hard_drop",
+      "spike_point_weight": 0.0
+    },
+    {
+      "policy_id": "P2_moderate_hard_drop",
+      "label": "中等门限硬丢弃（z=3.0，含退改事件）",
+      "pressure_gate_z": 3.0,
+      "run_confirmation_only": false,
+      "event_channel_action": "hard_drop",
+      "spike_point_weight": 0.0
+    },
+    {
+      "policy_id": "P3_balanced_run_weight",
+      "label": "平衡边界：连续尖峰确认+门店局部降权，退改证据保留",
+      "pressure_gate_z": 4.0,
+      "run_confirmation_only": true,
+      "event_channel_action": "preserve",
+      "spike_point_weight": 0.1
+    },
+    {
+      "policy_id": "P4_lenient_run_weight",
+      "label": "宽松边界：z=6.0 仅降权极端连续尖峰",
+      "pressure_gate_z": 6.0,
+      "run_confirmation_only": true,
+      "event_channel_action": "preserve",
+      "spike_point_weight": 0.1
+    }
+  ],
+  "selected_boundary_policy_id": "P3_balanced_run_weight",
+  "selection_rule": "在满足尖峰压制率>=0.95、塌陷前检出慢退改抬头、零方差/对照门店零误报的可行策略中，选择慢退改检出延迟最小者；并列时选择更严格的压力门限。"
+}

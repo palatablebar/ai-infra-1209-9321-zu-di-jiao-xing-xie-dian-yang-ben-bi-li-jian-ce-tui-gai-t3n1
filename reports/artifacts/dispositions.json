@@ -1,0 +1,375 @@
+[
+  {
+    "disposition_id": "DISP-E4A0E6B68DB8C3A0",
+    "code": "CLINIC_SPIKE_WEIGHT_DOWN",
+    "scope_clinic_id": "CLINIC-SP-01",
+    "severity": "WARNING_LOCALIZED",
+    "title": "单门店探头连续踩压尖峰：仅下调该门店读数权重",
+    "evidence": {
+      "target_clinic_id": "CLINIC-SP-01",
+      "truth_spike_indices": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "detected_runs": [
+        {
+          "clinic_id": "CLINIC-SP-01",
+          "start_index": 20,
+          "end_index": 25,
+          "length": 6,
+          "session_ids": [
+            "SP-01-T020",
+            "SP-01-T021",
+            "SP-01-T022",
+            "SP-01-T023",
+            "SP-01-T024",
+            "SP-01-T025"
+          ],
+          "peak_index": 23,
+          "peak_heel_kpa": 642.0,
+          "max_robust_z": 25.335186,
+          "robust_center_kpa": 217.55,
+          "robust_scale_kpa": 16.7534
+        }
+      ],
+      "detected_spike_point_count": 6,
+      "expected_spike_point_count": 6,
+      "clinic_weight_before": 1.0,
+      "clinic_weight_after": 0.25,
+      "session_spike_weight": 0.1,
+      "control_weights": {
+        "CLINIC-OK-02": 1.0,
+        "CLINIC-OK-03": 1.0,
+        "CLINIC-OK-04": 1.0
+      },
+      "invariance": {
+        "invariance_ok": true,
+        "other_clinics_weights_held_at_one": true,
+        "other_clinic_contribution_digests_unchanged": true
+      },
+      "engine_ood_session_ids": [
+        "SP-01-T020",
+        "SP-01-T021",
+        "SP-01-T022",
+        "SP-01-T023",
+        "SP-01-T024",
+        "SP-01-T025"
+      ],
+      "ledger_valid": true,
+      "ledger_entries": 1
+    },
+    "action": "将 CLINIC-SP-01 门店聚合权重 1.0->0.25，连续尖峰运行 1 段共 6 个读数点权重降至 0.1；其余门店权重与判定指纹保持不变；尖峰证据与指纹写入审计账本备查。",
+    "evidence_digest": "64bca41cbfb033de63ec"
+  },
+  {
+    "disposition_id": "DISP-AA89297893CDEE19",
+    "code": "ZERO_VARIANCE_HOLD",
+    "scope_clinic_id": "CLINIC-ZV-05",
+    "severity": "INFO_STABLE",
+    "title": "连续零退改空臂：零方差安全收敛，指标可重放",
+    "evidence": {
+      "scope_id": "remake_zero_arm:CLINIC-ZV-05",
+      "metric": "remake_requested",
+      "checkpoints": [
+        {
+          "n": 12,
+          "mean": 0.0,
+          "population_variance": 0.0,
+          "sample_variance": 0.0,
+          "safe_std": 1e-06,
+          "status": "ZERO_VARIANCE"
+        },
+        {
+          "n": 24,
+          "mean": 0.0,
+          "population_variance": 0.0,
+          "sample_variance": 0.0,
+          "safe_std": 1e-06,
+          "status": "ZERO_VARIANCE"
+        },
+        {
+          "n": 36,
+          "mean": 0.0,
+          "population_variance": 0.0,
+          "sample_variance": 0.0,
+          "safe_std": 1e-06,
+          "status": "ZERO_VARIANCE"
+        },
+        {
+          "n": 48,
+          "mean": 0.0,
+          "population_variance": 0.0,
+          "sample_variance": 0.0,
+          "safe_std": 1e-06,
+          "status": "ZERO_VARIANCE"
+        },
+        {
+          "n": 60,
+          "mean": 0.0,
+          "population_variance": 0.0,
+          "sample_variance": 0.0,
+          "safe_std": 1e-06,
+          "status": "ZERO_VARIANCE"
+        },
+        {
+          "n": 72,
+          "mean": 0.0,
+          "population_variance": 0.0,
+          "sample_variance": 0.0,
+          "safe_std": 1e-06,
+          "status": "ZERO_VARIANCE"
+        }
+      ],
+      "repeat_digests": [
+        "20f1b29eb11fdb36d825",
+        "20f1b29eb11fdb36d825",
+        "20f1b29eb11fdb36d825"
+      ],
+      "convergence_digest": "b2446c0925c3b3e4d536",
+      "stable_across_repeats": true,
+      "guard_empty_slice_status": "EMPTY_SLICE",
+      "engine_remake_welford_status": "ZERO_VARIANCE",
+      "ledger_valid": true
+    },
+    "action": "零退改序列在全部检查点保持 mean=0、population_variance=0、status=ZERO_VARIANCE，安全标准差取 sqrt(eps)=1e-06 不触发除零；三次独立归约摘要一致（20f1b29eb11fdb36d825），空切片走 EMPTY_SLICE 状态隔离；监控维持 HOLD 不产生误告警，重放摘要可核对。",
+    "evidence_digest": "872bd79a74bac706de7c"
+  },
+  {
+    "disposition_id": "DISP-67D2072A8E0C6369",
+    "code": "SLOW_DRIFT_BOUNDARY_WARN",
+    "scope_clinic_id": "CLINIC-FM-06",
+    "severity": "WARNING_PRE_COLLAPSE",
+    "title": "发泡塌陷前缓慢退改抬头：平衡边界提前告警并留证",
+    "evidence": {
+      "target_clinic_id": "CLINIC-FM-06",
+      "ground_truth": {
+        "drift_onset_index": 36,
+        "collapse_index": 66,
+        "drift_event_indices": [
+          40,
+          45,
+          49,
+          52,
+          55,
+          57,
+          59,
+          61,
+          63,
+          64
+        ]
+      },
+      "selected_policy": "P3_balanced_run_weight",
+      "selected_decision_id": "BD-123F4FB4188BE4F8",
+      "selected_alarm_index": 49,
+      "selected_alarm_session_id": "FM-T049",
+      "detection_delay_sessions": 13,
+      "lead_before_collapse_sessions": 17,
+      "grid": [
+        {
+          "policy_id": "P0_raw_no_filter",
+          "pressure_gate_z": null,
+          "event_channel_action": "preserve",
+          "spike_suppression_rate": 0.0,
+          "spike_points_suppressed": 0,
+          "spike_points_total": 6,
+          "false_alarms": 0,
+          "onset": 36,
+          "detected_at": 49,
+          "collapse": 66,
+          "delay": 13,
+          "before_collapse": true,
+          "feasible": false,
+          "reasons": [
+            "SPIKE_SUPPRESSION 0.000<0.95"
+          ]
+        },
+        {
+          "policy_id": "P1_strict_hard_drop",
+          "pressure_gate_z": 2.5,
+          "event_channel_action": "hard_drop",
+          "spike_suppression_rate": 1.0,
+          "spike_points_suppressed": 6,
+          "spike_points_total": 6,
+          "false_alarms": 0,
+          "onset": 36,
+          "detected_at": null,
+          "collapse": 66,
+          "delay": null,
+          "before_collapse": false,
+          "feasible": false,
+          "reasons": [
+            "DRIFT_NOT_DETECTED"
+          ]
+        },
+        {
+          "policy_id": "P2_moderate_hard_drop",
+          "pressure_gate_z": 3.0,
+          "event_channel_action": "hard_drop",
+          "spike_suppression_rate": 1.0,
+          "spike_points_suppressed": 6,
+          "spike_points_total": 6,
+          "false_alarms": 0,
+          "onset": 36,
+          "detected_at": null,
+          "collapse": 66,
+          "delay": null,
+          "before_collapse": false,
+          "feasible": false,
+          "reasons": [
+            "DRIFT_NOT_DETECTED"
+          ]
+        },
+        {
+          "policy_id": "P3_balanced_run_weight",
+          "pressure_gate_z": 4.0,
+          "event_channel_action": "preserve",
+          "spike_suppression_rate": 1.0,
+          "spike_points_suppressed": 6,
+          "spike_points_total": 6,
+          "false_alarms": 0,
+          "onset": 36,
+          "detected_at": 49,
+          "collapse": 66,
+          "delay": 13,
+          "before_collapse": true,
+          "feasible": true,
+          "reasons": []
+        },
+        {
+          "policy_id": "P4_lenient_run_weight",
+          "pressure_gate_z": 6.0,
+          "event_channel_action": "preserve",
+          "spike_suppression_rate": 1.0,
+          "spike_points_suppressed": 6,
+          "spike_points_total": 6,
+          "false_alarms": 0,
+          "onset": 36,
+          "detected_at": 49,
+          "collapse": 66,
+          "delay": 13,
+          "before_collapse": true,
+          "feasible": true,
+          "reasons": []
+        }
+      ],
+      "target_clinic_pressure_weight": 0.25,
+      "engine_entry_state": "TRIPPED",
+      "engine_trigger_reasons": [
+        "BLISTER_RATE_SURGE:0.1515>0.0600",
+        "REMAKE_RATE_SURGE:0.2121>0.0800",
+        "BLISTER_Z_EXCEEDED:3.894>2.500"
+      ],
+      "ledger_valid": true
+    },
+    "action": "按裁定边界 P3_balanced_run_weight 在索引 49 （FM-T049）检出缓慢退改抬头，较 onset 提前 13 个会话、领先塌陷点 17 个会话；下发发泡垫层巡检与退改复核处置单，保留网格评分与证据摘要。",
+    "evidence_digest": "6928f6d652615b7f74a1"
+  },
+  {
+    "disposition_id": "DISP-711A67E3CD8C3AD7",
+    "code": "ANTI_DISTURBANCE_BOUNDARY_ADJUDICATED",
+    "scope_clinic_id": "ALL_STORES",
+    "severity": "POLICY_RULING",
+    "title": "抗扰边界裁定：尖峰压制与慢退改检出的帕累托取舍",
+    "evidence": {
+      "decision_id": "BD-123F4FB4188BE4F8",
+      "selected_policy_id": "P3_balanced_run_weight",
+      "selection_rule": "在满足尖峰压制率>=0.95、塌陷前检出慢退改抬头、零方差/对照门店零误报的可行策略中，选择慢退改检出延迟最小者；并列时选择更严格的压力门限。",
+      "evidence_digest": "c7605a04f848cad80de6",
+      "grid": [
+        {
+          "policy_id": "P0_raw_no_filter",
+          "pressure_gate_z": null,
+          "event_channel_action": "preserve",
+          "spike_suppression_rate": 0.0,
+          "spike_points_suppressed": 0,
+          "spike_points_total": 6,
+          "false_alarms": 0,
+          "onset": 36,
+          "detected_at": 49,
+          "collapse": 66,
+          "delay": 13,
+          "before_collapse": true,
+          "feasible": false,
+          "reasons": [
+            "SPIKE_SUPPRESSION 0.000<0.95"
+          ]
+        },
+        {
+          "policy_id": "P1_strict_hard_drop",
+          "pressure_gate_z": 2.5,
+          "event_channel_action": "hard_drop",
+          "spike_suppression_rate": 1.0,
+          "spike_points_suppressed": 6,
+          "spike_points_total": 6,
+          "false_alarms": 0,
+          "onset": 36,
+          "detected_at": null,
+          "collapse": 66,
+          "delay": null,
+          "before_collapse": false,
+          "feasible": false,
+          "reasons": [
+            "DRIFT_NOT_DETECTED"
+          ]
+        },
+        {
+          "policy_id": "P2_moderate_hard_drop",
+          "pressure_gate_z": 3.0,
+          "event_channel_action": "hard_drop",
+          "spike_suppression_rate": 1.0,
+          "spike_points_suppressed": 6,
+          "spike_points_total": 6,
+          "false_alarms": 0,
+          "onset": 36,
+          "detected_at": null,
+          "collapse": 66,
+          "delay": null,
+          "before_collapse": false,
+          "feasible": false,
+          "reasons": [
+            "DRIFT_NOT_DETECTED"
+          ]
+        },
+        {
+          "policy_id": "P3_balanced_run_weight",
+          "pressure_gate_z": 4.0,
+          "event_channel_action": "preserve",
+          "spike_suppression_rate": 1.0,
+          "spike_points_suppressed": 6,
+          "spike_points_total": 6,
+          "false_alarms": 0,
+          "onset": 36,
+          "detected_at": 49,
+          "collapse": 66,
+          "delay": 13,
+          "before_collapse": true,
+          "feasible": true,
+          "reasons": []
+        },
+        {
+          "policy_id": "P4_lenient_run_weight",
+          "pressure_gate_z": 6.0,
+          "event_channel_action": "preserve",
+          "spike_suppression_rate": 1.0,
+          "spike_points_suppressed": 6,
+          "spike_points_total": 6,
+          "false_alarms": 0,
+          "onset": 36,
+          "detected_at": 49,
+          "collapse": 66,
+          "delay": 13,
+          "before_collapse": true,
+          "feasible": true,
+          "reasons": []
+        }
+      ],
+      "rationale": "网格 5 个边界策略中，2 个同时满足尖峰压制率>=95%、零误报、塌陷(索引66)前检出且延迟<=20 会话。选中 P3_balanced_run_weight（z=4.0，连续3点确认，退改事件通道保留）：慢退改抬头于索引 49（FM-T049）告警，较 onset 36 延迟 13 个会话、领先塌陷 17 个会话；尖峰压制 6/6。更严的 P1/P2 硬丢弃会把缓慢抬升期的退改证据连同压力读数一起丢弃，导致塌陷前漏报；P0 不滤波则无法压制尖峰。边界裁定为：压力通道用 z=4 + 连续运行确认做门店级局部降权，退改事件通道永不做点式剔除，漂移由滚动窗口累计证据裁决。"
+    },
+    "action": "固化边界参数：压力通道 robust z=4.0 + 连续>=3 点运行确认 + 门店级权重下调（目标店 0.25、尖峰点 0.1）；退改事件通道保留全部证据，滚动窗口 W=12/min_events=3/rate>0.08 裁决慢漂移；拒绝 z=2.5/3.0 点式硬丢弃（塌陷前漏报）与无滤波（尖峰不压制）两端。",
+    "evidence_digest": "8ed9f907f277199a5a14"
+  }
+]

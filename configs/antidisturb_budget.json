@@ -1,0 +1,15 @@
+{
+  "_comment": "备赛高峰整批评测性能预算（与 src/orthotic_insole_ab/store_antidisturb/runner.py 的 perf gate 对应）。预算上限为硬门限；现值基线由 `cli bench` 实测写入 reports/artifacts/perf_baseline.json，跨次复测按 no_regression_tolerance 比对。",
+  "peak_batch_sessions": 4000,
+  "warmup_rounds": 1,
+  "measured_rounds": 15,
+  "no_regression_tolerance": 0.05,
+  "max_batch_p99_ms": 1500.0,
+  "max_batch_max_ms": 2500.0,
+  "max_peak_rss_mb": 256.0,
+  "max_tracemalloc_peak_mb": 128.0,
+  "min_throughput_sessions_per_s": 1500.0,
+  "monitor_sidecar_share_max": 0.10,
+  "baseline_snapshot": "reports/artifacts/perf_baseline.json",
+  "perf_result": "reports/artifacts/perf_result.json"
+}

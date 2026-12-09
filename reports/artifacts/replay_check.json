@@ -1,0 +1,49 @@
+{
+  "replay_at_utc": "2026-12-09T00:32:38Z",
+  "mode": "deterministic_digest_replay",
+  "scenarios": {
+    "spike_localized": {
+      "committed_digest": "1881325d4cd084a68cd0c2bb6d2909333fb029ba90409b9183aace6fe1c03250",
+      "replayed_digest": "1881325d4cd084a68cd0c2bb6d2909333fb029ba90409b9183aace6fe1c03250",
+      "match": true
+    },
+    "zero_variance_empty_arm": {
+      "committed_digest": "72bd8c1ddaff2f1911d61a02fea4abbd85de343ea0def8c94fe9575fb720cbce",
+      "replayed_digest": "72bd8c1ddaff2f1911d61a02fea4abbd85de343ea0def8c94fe9575fb720cbce",
+      "match": true
+    },
+    "slow_drift_foam_collapse": {
+      "committed_digest": "e06fda54a713c83b06baadf3f3125c891ee8f25d8e548a566bb96b8001afee53",
+      "replayed_digest": "e06fda54a713c83b06baadf3f3125c891ee8f25d8e548a566bb96b8001afee53",
+      "match": true
+    }
+  },
+  "sha256sums": {
+    "inputs/spike_localized.json": {
+      "expected": "2375b6a62d88257f0b5194bc09e370f5d920624dd3ed0d552fe11d5731076a34",
+      "actual": "2375b6a62d88257f0b5194bc09e370f5d920624dd3ed0d552fe11d5731076a34",
+      "match": true
+    },
+    "inputs/zero_variance_empty_arm.json": {
+      "expected": "9fecd31f78dbcc555d69f835521b129aaab2aaf0fb0d2049e7df4d57882b3f1a",
+      "actual": "9fecd31f78dbcc555d69f835521b129aaab2aaf0fb0d2049e7df4d57882b3f1a",
+      "match": true
+    },
+    "inputs/slow_drift_foam_collapse.json": {
+      "expected": "c38f85c616b51a44f8e7c05a43417b67697594c672e9151eb466700791ad2889",
+      "actual": "c38f85c616b51a44f8e7c05a43417b67697594c672e9151eb466700791ad2889",
+      "match": true
+    },
+    "scenario_results.json": {
+      "expected": "ee98af9df5cd7c74ae2d84a56290f5a521da1eedf39455be50f1d06161550ce6",
+      "actual": "ee98af9df5cd7c74ae2d84a56290f5a521da1eedf39455be50f1d06161550ce6",
+      "match": true
+    },
+    "dispositions.json": {
+      "expected": "8fbee019701119887ef9e01a9ae7c9e8e6acbfb5c8cb5feb7fc72b02851a887d",
+      "actual": "8fbee019701119887ef9e01a9ae7c9e8e6acbfb5c8cb5feb7fc72b02851a887d",
+      "match": true
+    }
+  },
+  "replay_ok": true
+}

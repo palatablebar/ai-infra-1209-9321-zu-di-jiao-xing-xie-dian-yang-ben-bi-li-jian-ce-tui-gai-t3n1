@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "out_dir": "/workspace/reports",
+  "report_path": "/workspace/reports/antidisturb_monitoring_report.md",
+  "artifacts_dir": "/workspace/reports/artifacts",
+  "gates": {
+    "all_scenarios_via_existing_evaluate_entry": true,
+    "spike_localization_invariance": true,
+    "spike_target_weight_down_to_budget": true,
+    "zero_variance_stable_and_replayable": true,
+    "boundary_selected_balanced": true,
+    "balanced_detects_drift_before_collapse": true,
+    "strict_filter_misses_drift": true,
+    "ledger_chains_valid": true,
+    "http_entry_parity_spike_scenario": true,
+    "perf_budget_all_pass": true
+  },
+  "replay_digests": {
+    "spike_localized": "1881325d4cd084a68cd0c2bb6d2909333fb029ba90409b9183aace6fe1c03250",
+    "zero_variance_empty_arm": "72bd8c1ddaff2f1911d61a02fea4abbd85de343ea0def8c94fe9575fb720cbce",
+    "slow_drift_foam_collapse": "e06fda54a713c83b06baadf3f3125c891ee8f25d8e548a566bb96b8001afee53"
+  },
+  "perf_all_pass": true
+}

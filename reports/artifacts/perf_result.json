@@ -1,0 +1,126 @@
+{
+  "generated_at_utc": "2026-12-09T00:30:13Z",
+  "environment": {
+    "python": "3.11.2",
+    "platform": "Linux-7.0.14-orbstack-00380-ga7e0a2dc9535-aarch64-with-glibc2.36",
+    "machine": "aarch64",
+    "cpu_count": 10
+  },
+  "benchmark": {
+    "peak_sessions": 4000,
+    "warmup_rounds": 1,
+    "measured_rounds": 15,
+    "batch_sha256": "1912a29954ec6a7def91286cac3abdc6d34ecac32f7926ff547b8ce40f488596",
+    "entry_latency_ms": {
+      "samples": [
+        656.021,
+        765.927,
+        681.028,
+        652.743,
+        646.061,
+        757.113,
+        675.501,
+        673.397,
+        660.579,
+        698.978,
+        663.033,
+        670.714,
+        706.032,
+        711.319,
+        710.151
+      ],
+      "min": 646.06,
+      "p50": 675.5,
+      "p95": 765.93,
+      "p99": 765.93,
+      "max": 765.93,
+      "mean": 688.57
+    },
+    "sidecar_latency_ms": {
+      "p50": 5.27,
+      "max": 6.26,
+      "share_of_entry_p50": 0.0078
+    },
+    "throughput_sessions_per_s": {
+      "median_batch": 5921.5,
+      "aggregate": 5809.1
+    },
+    "peak_rss_mb": 82.1,
+    "tracemalloc_peak_mb": 17.68
+  },
+  "budgets": {
+    "peak_batch_sessions": 4000,
+    "warmup_rounds": 1,
+    "measured_rounds": 15,
+    "no_regression_tolerance": 0.05,
+    "max_batch_p99_ms": 1500.0,
+    "max_batch_max_ms": 2500.0,
+    "max_peak_rss_mb": 256.0,
+    "max_tracemalloc_peak_mb": 128.0,
+    "min_throughput_sessions_per_s": 1500.0,
+    "monitor_sidecar_share_max": 0.1,
+    "baseline_snapshot": "reports/artifacts/perf_baseline.json",
+    "perf_result": "reports/artifacts/perf_result.json"
+  },
+  "gates": {
+    "p99_latency": {
+      "measured_ms": 765.93,
+      "budget_ms": 1500.0,
+      "pass": true
+    },
+    "max_latency": {
+      "measured_ms": 765.93,
+      "budget_ms": 2500.0,
+      "pass": true
+    },
+    "peak_rss": {
+      "measured_mb": 82.1,
+      "budget_mb": 256.0,
+      "pass": true
+    },
+    "tracemalloc_peak": {
+      "measured_mb": 17.68,
+      "budget_mb": 128.0,
+      "pass": true
+    },
+    "throughput_floor": {
+      "measured_sessions_per_s": 5921.5,
+      "budget_sessions_per_s": 1500.0,
+      "pass": true
+    },
+    "sidecar_overhead_share": {
+      "measured_ratio": 0.0078,
+      "budget_ratio": 0.1,
+      "pass": true
+    },
+    "throughput_vs_recorded_baseline": {
+      "measured_ratio": 1.0406,
+      "pass": true
+    },
+    "all_pass": true
+  },
+  "baseline_comparison": {
+    "status": "compared",
+    "metric": "throughput_aggregate_sessions_per_s",
+    "recorded_current_value_sessions_per_s": 5582.2,
+    "current_measured_sessions_per_s": 5809.1,
+    "ratio_vs_recorded": 1.0406,
+    "median_ratio_secondary": 1.0099,
+    "tolerance": 0.05,
+    "pass": true,
+    "baseline_measured_at_utc": "2026-12-09T00:21:01Z"
+  },
+  "baseline_snapshot": {
+    "peak_sessions": 4000,
+    "seed": 20261208,
+    "throughput_median_sessions_per_s": 5921.5,
+    "throughput_aggregate_sessions_per_s": 5809.1,
+    "p50_ms": 675.5,
+    "p99_ms": 765.93,
+    "max_ms": 765.93,
+    "peak_rss_mb": 82.1,
+    "measured_at_utc": "2026-12-09T00:30:13Z",
+    "python": "3.11.2",
+    "platform": "Linux-7.0.14-orbstack-00380-ga7e0a2dc9535-aarch64-with-glibc2.36"
+  }
+}
